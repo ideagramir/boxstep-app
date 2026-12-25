@@ -29,6 +29,7 @@ jobs:
       - name: Build Web Bundle & Sync Android
         working-directory: boxstep-app
         run: |
+          sed -i 's/"postcss": "\^10.4.47"/"postcss": "^8.4.47"/' package.json
           npm install --legacy-peer-deps
           npm run build
           npx cap add android
